@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Consultorio Médico Enmanuel HYG</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #eef7ff;
+}
+
+header {
+  background: #2a9df4;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+h2 {
+  color: #1c6ea4;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+button {
+  background: #2a9df4;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.price {
+  font-weight: bold;
+  color: green;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  color: gray;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  color: white;
+  padding: 15px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>Consultorio Médico Enmanuel HYG</h1>
+  <p>Agenda tu cita médica en línea</p>
+</header>
+
+<div class="container">
+
+  <h2>Reservar Cita</h2>
+
+  <form id="formCita">
+
+    <label>Nombre completo:</label>
+    <input type="text" id="nombre" required>
+
+    <label>Especialidad:</label>
+    <select id="servicio" onchange="actualizarPrecio()">
+      <option value="500">Medicina General - RD$500</option>
+<option value="250">Entrega de resultados - RD$250</option>
+      <option value="1000">Psicología - RD$1000</option>
+    </select>
+
+    <p class="price">Precio: RD$ <span id="precio">1000</span></p>
+
+    <label>Fecha:</label>
+    <input type="date" required>
+
+    <label>Hora:</label>
+    <input type="time" required>
+
+    <button type="submit">Reservar y Pagar</button>
+
+  </form>
+
+</div>
+
+<footer>
+  © 2026 Consultorio Médico Enmanuel HYG
+</footer>
+
+<!-- WhatsApp -->
+<a class="whatsapp" href="https://wa.me/18092039947" target="_blank">💬</a>
+
+<script>
+function actualizarPrecio() {
+  let servicio = document.getElementById("servicio");
+  let precio = servicio.value;
+  document.getElementById("precio").innerText = precio;
+}
+
+document.getElementById("formCita").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let nombre = document.getElementById("nombre").value;
+  let servicio = document.getElementById("servicio").options[document.getElementById("servicio").selectedIndex].text;
+  let precio = document.getElementById("precio").innerText;
+
+  alert("Cita reservada para " + nombre + " en " + servicio + ". Pago: RD$" + precio);
+
+  // Aquí se conecta el pago real
+});
+</script>
+
+</body>
+</html>
